@@ -40,6 +40,8 @@
     "logo": "https://fagundesnfc.github.io/pamela-contavel/img/logo.png",
     "image": "https://fagundesnfc.github.io/pamela-contavel/img/og-image.jpg",
     "telephone": "+55-11-94746-0955",
+    "taxID": "53.317.943/0001-09",
+    "founder": { "@type": "Person", "name": "Pamela De Jesus Silva Lopes" },
     "openingHoursSpecification": [{
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -192,13 +194,14 @@
 
     /* ================= 2. BARRA DE DESTAQUE ================= */
     .destaque { background: var(--cinza-claro); padding: 16px 0; border-bottom: 1px solid #E5E7EB; }
-    .destaque ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .destaque ul { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    button.destaque-item, button.contato-card { width: 100%; border: 0; font: inherit; color: inherit; cursor: pointer; }
     .destaque-item {
       height: 100%; min-height: 88px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
       padding: 12px 8px; background: var(--branco); border-radius: var(--raio); box-shadow: var(--sombra); text-align: center;
       transition: transform .2s, box-shadow .2s;
     }
-    a.destaque-item:hover { transform: translateY(-3px); box-shadow: var(--sombra-g); }
+    a.destaque-item:hover, button.destaque-item:hover { transform: translateY(-3px); box-shadow: var(--sombra-g); }
     .destaque-item .icone { width: 28px; height: 28px; color: var(--azul); margin-bottom: 2px; }
     .destaque-item .icone-whats { color: var(--whatsapp-escuro); }
     .destaque-item div { display: flex; flex-direction: column; align-items: center; gap: 2px; }
@@ -270,7 +273,7 @@
       border-radius: var(--raio-g); overflow: hidden; box-shadow: var(--sombra-g);
       background: linear-gradient(160deg, var(--cinza-claro), #E2E6EB);
     }
-    .sobre-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .sobre-foto img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
     .sobre-foto::after {
       content: ""; position: absolute; right: -28px; bottom: -28px; width: 120px; height: 136px;
       background: var(--azul); opacity: .9; clip-path: var(--hex); z-index: -1;
@@ -306,7 +309,8 @@
       background: var(--branco); border: 1px solid #E8EAEE; border-radius: var(--raio-g); box-shadow: var(--sombra);
       transition: transform .2s, box-shadow .2s;
     }
-    a.contato-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-g); }
+    button.contato-card { border: 1px solid #E8EAEE; text-align: left; }
+    a.contato-card:hover, button.contato-card:hover { transform: translateY(-3px); box-shadow: var(--sombra-g); }
     .contato-card .hex-icone { width: 56px; height: 62px; }
     .contato-card .hex-icone.verde { background: var(--whatsapp-escuro); }
     .contato-card .hex-icone svg.cheio { fill: currentColor; stroke: none; }
@@ -364,12 +368,12 @@
       :root { --header: 76px; }
       .secao { padding: 96px 0; }
       .header-acoes .btn-whats { display: inline-flex; }
-      .destaque ul { gap: 16px; }
+      .destaque ul { grid-template-columns: repeat(4, 1fr); gap: 16px; }
       .destaque-item { flex-direction: row; gap: 14px; min-height: 76px; text-align: left; justify-content: flex-start; padding: 14px 20px; }
       .destaque-item .icone { margin: 0; }
       .destaque-item div { align-items: flex-start; }
       .diferenciais-grid { grid-template-columns: repeat(4, 1fr); gap: 20px; }
-      .contato-grid { grid-template-columns: repeat(3, 1fr); }
+      .contato-grid { grid-template-columns: repeat(2, 1fr); }
       .contato-card { flex-direction: column; align-items: flex-start; }
       .rodape-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
       .hero { padding: 112px 0 128px; }
@@ -382,6 +386,7 @@
       .servicos-grid .card:nth-child(4) { grid-column: 2 / span 2; }
       .servicos-grid .card:nth-child(5) { grid-column: 4 / span 2; }
       .sobre-grid { grid-template-columns: 1fr 1.15fr; gap: 72px; }
+      .contato-grid { grid-template-columns: repeat(4, 1fr); }
       .hero-hex.g { width: 680px; right: -120px; top: -110px; }
     }
   </style>
@@ -394,6 +399,7 @@
     <symbol id="i-whats" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.5h-.01a9.5 9.5 0 0 1-4.84-1.33l-.35-.21-3.6.94.96-3.5-.23-.36a9.46 9.46 0 0 1-1.45-5.04c0-5.24 4.27-9.5 9.52-9.5 2.54 0 4.93.99 6.72 2.79a9.43 9.43 0 0 1 2.78 6.72c0 5.24-4.27 9.5-9.5 9.5zm8.09-17.6A11.36 11.36 0 0 0 12.05.55C5.74.55.6 5.68.6 11.99c0 2.02.53 3.99 1.53 5.72L.5 23.65l6.08-1.6a11.43 11.43 0 0 0 5.46 1.39h.01c6.31 0 11.45-5.13 11.45-11.44 0-3.06-1.19-5.93-3.36-8.1z"/></symbol>
     <symbol id="i-insta" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.71 3.71 0 0 1-1.38-.9 3.71 3.71 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12a5.86 5.86 0 0 0 2.13 1.39c.76.29 1.64.5 2.91.55C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.55a5.86 5.86 0 0 0 2.12-1.39 5.86 5.86 0 0 0 1.39-2.12c.29-.76.5-1.64.55-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.55-2.91a5.86 5.86 0 0 0-1.39-2.13A5.86 5.86 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></symbol>
     <symbol id="i-relogio" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></symbol>
+    <symbol id="i-pix" viewBox="0 0 24 24"><path d="M12 1.5c.6 0 1.2.23 1.66.69l3.2 3.2h-1.1c-.7 0-1.36.27-1.85.77L12 8.06 10.09 6.16a2.6 2.6 0 0 0-1.85-.77h-1.1l3.2-3.2c.46-.46 1.06-.69 1.66-.69zM5.2 6.89h3.04c.3 0 .58.12.79.33l2.44 2.44a.75.75 0 0 0 1.06 0l2.44-2.44c.21-.21.5-.33.79-.33h3.04l2.01 2.01a4.37 4.37 0 0 1 0 6.2l-2.01 2.01h-3.04c-.3 0-.58-.12-.79-.33l-2.44-2.44a.75.75 0 0 0-1.06 0l-2.44 2.44c-.21.21-.5.33-.79.33H5.2l-2.01-2.01a4.37 4.37 0 0 1 0-6.2L5.2 6.89zM7.14 18.61h1.1c.7 0 1.36-.27 1.85-.77L12 15.94l1.91 1.9c.49.5 1.15.77 1.85.77h1.1l-3.2 3.2a2.35 2.35 0 0 1-3.32 0l-3.2-3.2z"/></symbol>
     <symbol id="i-local" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
     <symbol id="i-hex" viewBox="0 0 100 115"><polygon points="50,2 98,29.5 98,85.5 50,113 2,85.5 2,29.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
   </svg>
@@ -473,8 +479,14 @@
               <div><strong>Horário</strong><span>Seg a Sex, 8h–18h</span><span class="status js-status" hidden></span></div>
             </a>
           </li>
+          <li>
+            <button class="destaque-item js-pix" type="button" aria-label="Copiar chave Pix (CNPJ 53.317.943/0001-09)">
+              <svg class="icone" aria-hidden="true"><use href="#i-pix"/></svg>
+              <div><strong>Pix</strong><span class="js-pix-texto">Copiar chave (CNPJ)</span></div>
+            </button>
+          </li>
           <!-- ENDEREÇO / COMO CHEGAR — descomente e preencha.
-               Se usar, troque "repeat(3, 1fr)" por "repeat(2, 1fr)" no celular e "repeat(4, 1fr)" no desktop em .destaque ul.
+               Se usar, troque "repeat(4, 1fr)" por "repeat(5, 1fr)" no desktop em .destaque ul.
           <li>
             <a class="destaque-item" href="https://maps.app.goo.gl/SEU-LINK" target="_blank" rel="noopener noreferrer">
               <svg class="icone" aria-hidden="true"><use href="#i-local"/></svg>
@@ -619,7 +631,7 @@
     <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
       <div class="container sobre-grid">
         <div class="sobre-foto revelar">
-          <img src="img/pamela.jpg" alt="Pamela Lopes, responsável pela Pamela Lopes Assessoria Contábil" width="420" height="525" loading="lazy"
+          <img src="img/pamela.jpg" alt="Pamela De Jesus Silva Lopes, responsável pela Pamela Lopes Assessoria Contábil" width="420" height="525" loading="lazy"
                onerror="this.parentNode.classList.add('sem-foto');this.remove();" />
           <div class="sobre-placeholder" aria-hidden="true">
             <img src="img/logo.png" alt="" width="120" height="120" />
@@ -633,7 +645,7 @@
           </div>
           <!-- TEXTO PROVISÓRIO: troque os parágrafos abaixo pelo texto real
                (história, formação, CRC, tempo de experiência etc.). -->
-          <p>A <strong>Pamela Lopes Assessoria Contábil</strong> nasceu para oferecer às empresas uma contabilidade próxima, clara e confiável. Mais do que cumprir prazos e obrigações, nosso trabalho é ajudar você a entender os números do seu negócio e tomar decisões com segurança.</p>
+          <p>A <strong>Pamela Lopes Assessoria Contábil</strong> foi criada por <strong>Pamela De Jesus Silva Lopes</strong> para oferecer às empresas uma contabilidade próxima, clara e confiável. Mais do que cumprir prazos e obrigações, nosso trabalho é ajudar você a entender os números do seu negócio e tomar decisões com segurança.</p>
           <p>Atendemos MEIs, micro e pequenas empresas e prestadores de serviço com um acompanhamento personalizado, organizando a rotina contábil, fiscal e trabalhista para que você possa se dedicar ao que faz de melhor: fazer sua empresa crescer.</p>
           <ul class="sobre-lista">
             <li>Atendimento direto e humanizado</li>
@@ -700,7 +712,17 @@
               <span class="acao status js-status" hidden></span>
             </div>
           </div>
+
+          <button class="contato-card revelar js-pix" type="button" aria-label="Copiar chave Pix (CNPJ 53.317.943/0001-09)">
+            <div class="hex-icone" aria-hidden="true"><svg class="cheio" viewBox="0 0 24 24"><use href="#i-pix"/></svg></div>
+            <div>
+              <h3>Pix</h3>
+              <p>CNPJ 53.317.943/0001-09<br />Pamela De Jesus Silva Lopes</p>
+              <span class="acao js-pix-texto">Copiar chave Pix</span>
+            </div>
+          </button>
         </div>
+        <p class="sr-only" role="status" aria-live="polite" id="pix-aviso"></p>
 
         <!-- MAPA DO GOOGLE — descomente e cole o link de incorporação
              (Google Maps → Compartilhar → Incorporar um mapa → copiar o "src").
@@ -766,7 +788,7 @@
       </div>
     </div>
     <div class="rodape-base">
-      <div class="container">© 2026 Pamela Lopes Assessoria Contábil. Todos os direitos reservados.</div>
+      <div class="container">© 2026 Pamela Lopes Assessoria Contábil · CNPJ 53.317.943/0001-09. Todos os direitos reservados.</div>
     </div>
   </footer>
 
@@ -785,6 +807,7 @@
        ========================================================= */
     var CONFIG = {
       whatsapp: '5511947460955',
+      pix: '53317943000109', // chave Pix (CNPJ, só números)
       mensagemPadrao: 'Olá! Vim pelo site e gostaria de falar com a Pamela Lopes Assessoria Contábil.',
       mensagemServico: 'Olá! Vim pelo site e gostaria de saber mais sobre o serviço de {servico} da Pamela Lopes Assessoria Contábil.',
       // Horário de atendimento (0 = domingo ... 6 = sábado), fuso de São Paulo
@@ -834,6 +857,31 @@
       if (e.key === 'Escape' && botaoMenu.getAttribute('aria-expanded') === 'true') {
         alternarMenu(false); botaoMenu.focus();
       }
+    });
+
+    /* ---------- Botões "Copiar chave Pix" ---------- */
+    function copiarTexto(t) {
+      if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+      return new Promise(function (ok, erro) {
+        var ta = document.createElement('textarea');
+        ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy') ? ok() : erro(); } catch (e) { erro(e); }
+        document.body.removeChild(ta);
+      });
+    }
+    document.querySelectorAll('.js-pix').forEach(function (btn) {
+      var rotulo = btn.querySelector('.js-pix-texto');
+      var original = rotulo.textContent;
+      btn.addEventListener('click', function () {
+        copiarTexto(CONFIG.pix).then(function () {
+          rotulo.textContent = 'Chave copiada!';
+          document.getElementById('pix-aviso').textContent = 'Chave Pix copiada para a área de transferência.';
+        }, function () {
+          rotulo.textContent = 'CNPJ 53.317.943/0001-09';
+        });
+        setTimeout(function () { rotulo.textContent = original; }, 2500);
+      });
     });
 
     /* ---------- Status "Aberto agora / Fechado agora" ---------- */

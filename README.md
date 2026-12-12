@@ -18,10 +18,10 @@ img/
 
 | O quê | Onde |
 |---|---|
-| Número do WhatsApp, mensagens automáticas, horário ("Aberto agora") | objeto `CONFIG` no `<script>` do fim do `index.html` |
+| Número do WhatsApp, chave Pix, mensagens automáticas, horário ("Aberto agora") | objeto `CONFIG` no `<script>` do fim do `index.html` |
 | Textos das seções | `index.html`, cada seção tem um comentário com o nome (`1. HEADER`, `4. SERVIÇOS`...) |
 | Texto do "Sobre" | seção `6. SOBRE` (está marcado como **TEXTO PROVISÓRIO**) |
-| Foto do "Sobre" | salve como `img/pamela.jpg` (retrato 4:5). Sem ela, aparece um placeholder com o logo |
+| Foto do "Sobre" | `img/pamela.jpg` (retrato 4:5; se apagar o arquivo, aparece um placeholder com o logo) |
 | Endereço / Como chegar | blocos comentados na `2. BARRA DE DESTAQUE` e no rodapé |
 | Mapa do Google e avaliações | blocos comentados no fim da seção `8. CONTATO` |
 | Cores, fontes e espaçamentos | variáveis em `:root` no `<style>` |
